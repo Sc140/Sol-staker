@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d1c">
+<title>SOL STAKER</title>
+<style>
+:root{color-scheme:dark;--bg:#100d1c;--panel:#1b172b;--panel2:#241e38;--purple:#8b5cf6;--muted:#aaa2bd;--line:#39314d;--white:#f7f4ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -15%,#38205f 0,transparent 48%),var(--bg);color:var(--white);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{width:min(100% - 28px,520px);margin:0 auto;padding:24px 0 42px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:.08em}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#a78bfa,#6d28d9);display:grid;place-items:center;font-size:23px}
+.pill{font-size:12px;color:#c4b5fd;background:#30234a;border:1px solid #59417e;padding:6px 10px;border-radius:99px}
+h1{font-size:28px;margin:0 0 6px} .sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.card{background:linear-gradient(145deg,#211a35,#191526);border:1px solid var(--line);border-radius:22px;padding:20px;margin:14px 0;box-shadow:0 14px 40px #0003}
+.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}
+.balance{font-size:38px;font-weight:800;margin:8px 0 2px;letter-spacing:-.04em}.usd{color:var(--muted);font-size:13px}
+button,.linkbtn{border:0;border-radius:14px;padding:14px 16px;font-weight:750;font-size:15px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:linear-gradient(100deg,#8b5cf6,#6d28d9);color:white;width:100%;margin-top:18px}
+.secondary{background:#302747;color:#eee8ff;border:1px solid #51436d;width:100%}
+button:disabled{opacity:.5;cursor:default}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat{background:var(--panel2);border-radius:15px;padding:15px}.stat strong{display:block;font-size:20px;margin-top:7px}.muted{color:var(--muted);font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.address{font:12px ui-monospace,monospace;color:#d7c9ff;overflow-wrap:anywhere;margin-top:9px}
+.status{font-size:13px;color:var(--muted);line-height:1.5;margin-top:12px;min-height:20px}
+.notice{font-size:13px;line-height:1.55;color:#d7cbea;background:#211b30;border:1px solid #514064;border-radius:16px;padding:14px}
+a{color:#c4b5fd}.section-title{font-size:16px;font-weight:750;margin:0 0 12px}
+footer{color:#817991;font-size:11px;line-height:1.55;text-align:center;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><div class="logo">S</div><span>SOL STAKER</span></div><span class="pill">SOLANA · MAINNET</span></header>
+<h1>Dein SOL-Dashboard</h1>
+<p class="sub">Verbinde Phantom, um dein öffentliches Wallet-Guthaben zu sehen.</p>
+
+<section class="card">
+  <div class="row"><span class="eyebrow">Wallet-Guthaben</span><span class="pill" id="network">Nicht verbunden</span></div>
+  <div class="balance" id="balance">— SOL</div>
+  <div class="usd">Live-Abfrage über Solana Mainnet · ohne Zugriff auf deine Schlüssel</div>
+  <button class="primary" id="connect">🟣 Phantom verbinden</button>
+  <button class="secondary" id="disconnect" style="display:none;margin-top:10px">Trennen</button>
+  <div class="address" id="address"></div>
+  <div class="status" id="status" role="status">Öffne diese Seite im Phantom-internen Browser und verbinde deine Wallet.</div>
+</section>
+
+<div class="grid">
+  <div class="stat"><span class="muted">Gestaktes SOL</span><strong id="staked">—</strong><span class="muted">Noch nicht ausgelesen</span></div>
+  <div class="stat"><span class="muted">Staking-Rendite</span><strong>—</strong><span class="muted">Keine Prognose geladen</span></div>
+</div>
+
+<section class="card">
+  <h2 class="section-title">SOL staken</h2>
+  <p class="muted" style="font-size:14px;line-height:1.55">Diese erste Version verbindet Phantom und zeigt dein Guthaben. Sie erstellt oder delegiert noch keine Stake-Transaktion.</p>
+  <a class="linkbtn primary" style="box-sizing:border-box" href="https://help.phantom.com/articles/4406374138771" target="_blank" rel="noopener">Staking in Phantom öffnen ↗</a>
+  <p class="muted" style="margin:12px 0 0">Auf Phantom Mobile ist das Eröffnen eines nativen Stake-Kontos laut Phantom derzeit nicht verfügbar; dafür wird die Browser-Erweiterung benötigt. Prüfe in deiner Phantom-App die dort angebotenen Earn-/Staking-Funktionen.</p>
+</section>
+
+<div class="notice"><strong>Sicherheit:</strong> Gib niemals deine Recovery Phrase oder deinen Private Key auf einer Website ein. Diese App fragt nur deine öffentliche Wallet-Adresse und deinen SOL-Kontostand ab. Prüfe jede Transaktion direkt in Phantom, bevor du sie bestätigst.</div>
+<footer>Unabhängige Demo · Keine Anlageberatung · Keine Verwahrung von SOL · Netzwerkabfragen können ausfallen.</footer>
+</main>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const rpc = 'https://api.mainnet-beta.solana.com';
+ let provider = null;
+ const setStatus = msg => $('status').textContent = msg;
+ function getProvider(){
+   return window.phantom?.solana || (window.solana?.isPhantom ? window.solana : null);
+ }
+ async function refreshBalance(pubkey){
+   setStatus('Lade SOL-Guthaben …');
+   const res = await fetch(rpc,{method:'POST',headers:{'Content-Type':'application/json'},
+     body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getBalance',params:[pubkey.toString()]})});
+   if(!res.ok) throw new Error('RPC-Abfrage fehlgeschlagen.');
+   const data = await res.json();
+   if(data.error) throw new Error(data.error.message || 'Solana-RPC-Fehler.');
+   $('balance').textContent = (data.result.value / 1e9).toLocaleString('de-DE',{minimumFractionDigits:4,maximumFractionDigits:4})+' SOL';
+   setStatus('Wallet verbunden. Guthaben erfolgreich geladen.');
+ }
+ async function connect(){
+   provider = getProvider();
+   if(!provider){setStatus('Phantom nicht gefunden. Öffne diese Website im Phantom-internen Browser.');return;}
+   try{
+     const response = await provider.connect();
+     const key = response.publicKey;
+     $('address').textContent = key.toString();
+     $('network').textContent = 'Verbunden';
+     $('disconnect').style.display = 'block';
+     $('connect').textContent = 'Wallet aktualisieren';
+     await refreshBalance(key);
+   }catch(e){setStatus(e?.message || 'Verbindung abgebrochen.');}
+ }
+ async function disconnect(){
+   try{if(provider?.disconnect) await provider.disconnect();}catch(_){}
+   $('balance').textContent='— SOL';$('address').textContent='';$('network').textContent='Nicht verbunden';
+   $('disconnect').style.display='none';$('connect').textContent='🟣 Phantom verbinden';setStatus('Wallet getrennt.');
+ }
+ $('connect').addEventListener('click',connect);
+ $('disconnect').addEventListener('click',disconnect);
+ const p = getProvider();
+ if(p?.on){
+   p.on('accountChanged', async key => {
+     if(key){$('address').textContent=key.toString();try{await refreshBalance(key);}catch(e){setStatus(e.message);}}
+     else disconnect();
+   });
+   p.on('disconnect',disconnect);
+ }
+})();
+</script>
+</body>
+</html>
